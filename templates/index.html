@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="An educational order-flow and order-block dashboard using illustrative sample data.">
+    <title>TradeTrend Official | Order Blocks</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TradeTrend Official home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>tradetrend<span class="brand-light">_official</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview">Overview</a>
+        <a class="nav-link" href="#funnel">Order flow</a>
+        <a class="nav-link" href="#markets">Watchlist</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="demo-pill"><span class="status-dot"></span> DEMO DATA</span>
+        <span class="avatar" aria-label="TradeTrend">TT</span>
+      </div>
+    </header>
+
+    <main class="page-content" id="overview">
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> MARKET STRUCTURE <span class="eyebrow-separator">/</span> NSE F&amp;O</div>
+          <h1>Order Blocks <span class="heading-period">.</span></h1>
+          <p class="page-subtitle">A clear view of order-flow signals and the zones price left behind.</p>
+        </div>
+        <div class="market-state">
+          <span class="market-state-icon" aria-hidden="true">◷</span>
+          <span><strong>Market closed</strong><small>Illustrative session</small></span>
+        </div>
+      </section>
+
+      <aside class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p><strong>Example data only.</strong> Prices and signals below are illustrative—not live market data. This page is for learning and manual review; it does not place trades or give investment advice.</p>
+        <span class="sample-tag">SAMPLE</span>
+      </aside>
+
+      <section class="broker-connection" aria-label="Broker connection status">
+        <span class="broker-status-icon" aria-hidden="true">↻</span>
+        <div class="broker-copy">
+          <div class="broker-kicker">DATA SOURCE <span>SIMULATED</span></div>
+          <h2>Public demo mode</h2>
+          <p>FYERS connection is pending third-party approval. All visitors see sample data.</p>
+        </div>
+        <span class="broker-disconnected">DEMO ONLY</span>
+        <button class="broker-open-button" id="broker-open" type="button">Broker status <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="stats-grid" aria-label="Demo market summary">
+        <article class="stat-card">
+          <div class="stat-top"><span>Symbols scanned</span><span class="stat-icon icon-blue">⌕</span></div>
+          <div class="stat-value">18 <span class="stat-unit">examples</span></div>
+          <div class="stat-foot"><span class="foot-dot blue-dot"></span> Illustrative watchlist</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Bullish setups</span><span class="stat-icon icon-green">↗</span></div>
+          <div class="stat-value">05 <span class="stat-unit">examples</span></div>
+          <div class="stat-foot"><span class="foot-dot green-dot"></span> Aligned above key levels</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Bearish setups</span><span class="stat-icon icon-red">↘</span></div>
+          <div class="stat-value">04 <span class="stat-unit">examples</span></div>
+          <div class="stat-foot"><span class="foot-dot red-dot"></span> Aligned below key levels</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Order book</span><span class="stat-icon icon-amber">?</span></div>
+          <div class="stat-value">N/A <span class="stat-unit">not connected</span></div>
+          <div class="stat-foot"><span class="foot-dot amber-dot"></span> Not included in score</div>
+        </article>
+      </section>
+
+      <section class="panel funnel-panel" id="funnel">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">SIGNAL BREAKDOWN</div>
+            <h2>Order-flow funnel</h2>
+            <p>See how example symbols align across four available checks.</p>
+          </div>
+          <span class="checks-badge"><span class="checks-dot"></span> 4 checks available</span>
+        </div>
+        <div class="funnel-layout">
+          <div class="funnel-list" id="funnel-list" aria-label="Order-flow check results"></div>
+          <aside class="funnel-summary">
+            <div class="summary-label">DIRECTIONAL BALANCE</div>
+            <div class="balance-number"><span class="text-green">56%</span><span class="balance-slash">/</span><span class="text-red">44%</span></div>
+            <div class="balance-bar" aria-label="56 percent bullish, 44 percent bearish">
+              <span class="balance-bull"></span><span class="balance-bear"></span>
+            </div>
+            <div class="balance-legend"><span><i class="legend-dot green-dot"></i> Bullish examples</span><span><i class="legend-dot red-dot"></i> Bearish examples</span></div>
+            <div class="summary-divider"></div>
+            <div class="unknown-note">
+              <span class="unknown-icon">?</span>
+              <span><strong>Order book unavailable</strong><small>Unknown signals are left out, not guessed.</small></span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="leaders-grid" aria-label="Volume leaders">
+        <article class="panel leader-panel">
+          <div class="leader-heading">
+            <span class="leader-symbol bullish-symbol">↗</span>
+            <div><h2>Bullish leaders</h2><p>Highest estimated buy volume</p></div>
+            <span class="leader-count bullish-count">03</span>
+          </div>
+          <div class="leader-list" id="bull-leaders"></div>
+        </article>
+        <article class="panel leader-panel">
+          <div class="leader-heading">
+            <span class="leader-symbol bearish-symbol">↘</span>
+            <div><h2>Bearish leaders</h2><p>Highest estimated sell volume</p></div>
+            <span class="leader-count bearish-count">03</span>
+          </div>
+          <div class="leader-list" id="bear-leaders"></div>
+        </article>
+      </section>
+
+      <section class="watchlist-section" id="markets">
+        <div class="watchlist-heading">
+          <div>
+            <div class="section-kicker">MARKET SCANNER</div>
+            <h2>Order block zones</h2>
+            <p>Example levels near price, for chart review.</p>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="symbol-search" type="search" placeholder="Search symbols..." autocomplete="off" aria-label="Search symbols">
+            <kbd>/</kbd>
+          </label>
+        </div>
+        <div class="filter-row">
+          <div class="filter-group" role="group" aria-label="Filter symbols">
+            <button class="filter-button selected" type="button" data-filter="all" aria-pressed="true">All symbols <span>06</span></button>
+            <button class="filter-button" type="button" data-filter="bullish" aria-pressed="false"><i class="legend-dot green-dot"></i> Bullish</button>
+            <button class="filter-button" type="button" data-filter="bearish" aria-pressed="false"><i class="legend-dot red-dot"></i> Bearish</button>
+          </div>
+          <span class="results-label" id="results-label">Showing 6 examples</span>
+        </div>
+        <div class="stock-grid" id="stock-grid"></div>
+        <div class="no-results" id="no-results" hidden>No symbols match your search.</div>
+      </section>
+
+      <footer class="page-footer">
+        <span>tradetrend_official <span class="footer-divider">·</span> Independent educational demo</span>
+        <span>Sample values only <span class="footer-divider">·</span> Not investment advice</span>
+      </footer>
+    </main>
+
+    <dialog class="broker-dialog" id="broker-dialog" aria-labelledby="broker-dialog-title">
+      <div class="broker-dialog-header">
+        <div>
+          <div class="section-kicker">BROKER CONNECTION</div>
+          <h2 id="broker-dialog-title">FYERS integration is pending</h2>
+        </div>
+        <button class="broker-close" id="broker-close" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <p class="broker-dialog-copy">This public version is demo-only while FYERS reviews a third-party app for multi-user access.</p>
+      <div class="broker-safety-note">
+        <span aria-hidden="true">i</span>
+        <p>Visitors cannot connect broker accounts or view live data yet. Do not enter or share broker passwords, API keys, or secrets on this site.</p>
+      </div>
+      <h3 class="broker-list-title">To enable multi-user live data</h3>
+      <div class="broker-choice fyers-choice" aria-disabled="true">
+        <span class="broker-monogram">F</span>
+        <span><strong>FYERS</strong><small>Third-party app approval required</small></span>
+        <span class="broker-chevron" aria-hidden="true">…</span>
+      </div>
+      <p class="broker-feedback">After approval, the live version will need per-visitor sign-in and isolated token storage. This demo does not collect credentials.</p>
+    </dialog>
+  </body>
+</html>
